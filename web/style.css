@@ -417,3 +417,19 @@ body {
     background: #24569a;
     color: white;
 }
+
+.delete-btn {
+    background-color: #dc2626;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+}
+
+.delete-btn:hover {
+    background-color: #b91c1c;
+}
