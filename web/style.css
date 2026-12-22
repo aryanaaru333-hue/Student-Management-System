@@ -399,3 +399,21 @@ body {
         font-size: 24px;
     }
 }
+
+/* Edit Button */
+
+.edit-btn {
+    display: inline-block;
+    background: #eaf1fc;
+    color: #24569a;
+    padding: 8px 16px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.edit-btn:hover {
+    background: #24569a;
+    color: white;
+}

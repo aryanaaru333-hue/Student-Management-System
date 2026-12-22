@@ -71,6 +71,7 @@
                             <th>Email</th>
                             <th>Course</th>
                             <th>City</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
 
@@ -87,6 +88,9 @@
                                     </span>
                                 </td>
                                 <td><%= escapeHtml(student.get("city")) %></td>
+                                <td>
+                                     <a class="edit-btn"href="editStudent?id=<%= escapeHtml(student.get("id")) %>">Edit</a>
+                                </td>
                             </tr>
 
                         <% } %>
