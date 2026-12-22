@@ -16,7 +16,8 @@ import java.io.IOException;
     "/viewStudents",
     "/editStudent",
     "/addStudent",
-    "/deleteStudent"
+    "/deleteStudent",
+    "/notices"
 })
 public class AuthFilter implements Filter {
 
