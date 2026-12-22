@@ -1,0 +1,107 @@
+<%@ page import="java.util.List,java.util.Map" %>
+
+<%!
+    public String escapeHtml(String value) {
+        if (value == null) return "";
+        return value.replace("&", "&amp;")
+                    .replace("<", "&lt;")
+                    .replace(">", "&gt;")
+                    .replace("\"", "&quot;")
+                    .replace("'", "&#39;");
+    }
+%>
+
+<%
+    List<Map<String, String>> students =
+        (List<Map<String, String>>) request.getAttribute("students");
+
+    String errorMessage =
+        (String) request.getAttribute("errorMessage");
+%>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Students</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="students-container">
+
+    <div class="students-header">
+        <div>
+            <span class="eyebrow">STUDENT PORTAL</span>
+            <h1>Student Records</h1>
+            <p>Manage all your student information.</p>
+        </div>
+
+        <a href="index.html" class="add-student-btn">
+            + Add Student
+        </a>
+    </div>
+
+    <% if (errorMessage != null) { %>
+
+        <p class="error-message">
+            <%= escapeHtml(errorMessage) %>
+        </p>
+
+    <% } else if (students == null || students.isEmpty()) { %>
+
+        <div class="empty-message">
+            <h2>No Students Found</h2>
+            <p>Start by adding your first student.</p>
+            <a href="index.html" class="add-student-btn">
+                Add Student
+            </a>
+        </div>
+
+    <% } else { %>
+
+        <div class="table-card">
+            <div class="table-scroll">
+                <table class="student-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>City</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <% for (Map<String, String> student : students) { %>
+
+                            <tr>
+                                <td><%= escapeHtml(student.get("id")) %></td>
+                                <td><%= escapeHtml(student.get("name")) %></td>
+                                <td><%= escapeHtml(student.get("email")) %></td>
+                                <td>
+                                    <span class="course-badge">
+                                        <%= escapeHtml(student.get("course")) %>
+                                    </span>
+                                </td>
+                                <td><%= escapeHtml(student.get("city")) %></td>
+                            </tr>
+
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <p class="total-students">
+            Total Students: <strong><%= students.size() %></strong>
+        </p>
+
+    <% } %>
+
+</div>
+
+</body>
+</html>
