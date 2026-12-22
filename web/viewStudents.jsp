@@ -38,9 +38,15 @@
             <p>Manage all your student information.</p>
         </div>
 
-        <a href="index.html" class="add-student-btn">
-            + Add Student
-        </a>
+       <div style="display:flex; gap:12px; align-items:center;">
+    <a href="index.html" class="add-student-btn">
+        + Add Student
+    </a>
+
+    <a href="logout" class="edit-btn">
+        Logout
+    </a>
+</div>
     </div>
 
     <% if (errorMessage != null) { %>
