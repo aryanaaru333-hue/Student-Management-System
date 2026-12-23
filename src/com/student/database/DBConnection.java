@@ -6,19 +6,20 @@ import java.sql.DriverManager;
 public class DBConnection {
 
     private static final String URL =
-            "jdbc:mysql://localhost:3306/student_db";
+            System.getenv("DB_URL");
 
-    private static final String USER = "root";
+    private static final String USER =
+            System.getenv("DB_USER");
 
     private static final String PASSWORD =
-            System.getenv("STUDENT_DB_PASSWORD");
+            System.getenv("DB_PASSWORD");
 
     public static Connection getConnection() {
 
         try {
-            if (PASSWORD == null || PASSWORD.isEmpty()) {
+            if (URL == null || USER == null || PASSWORD == null) {
                 throw new RuntimeException(
-                    "Database password environment variable is missing!"
+                    "Database environment variables are missing!"
                 );
             }
 
