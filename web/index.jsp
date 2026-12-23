@@ -296,7 +296,7 @@
             </form>
 
             <p class="card-footer">
-                Student Management System © 2026
+                Student Management System 2026
             </p>
 
         </main>
