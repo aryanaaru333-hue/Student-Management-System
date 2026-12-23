@@ -35,18 +35,39 @@ public class AddStudentServlet extends HttpServlet {
             "<meta name='viewport' content='width=device-width, initial-scale=1.0'>" +
             "<title>" + title + "</title>" +
             "<link rel='stylesheet' href='" + contextPath + "/style.css'>" +
+
+            "<style>" +
+            ".result-card { position: relative; }" +
+            ".close-result {" +
+            "position: absolute;" +
+            "top: 12px;" +
+            "right: 16px;" +
+            "font-size: 30px;" +
+            "color: #555;" +
+            "text-decoration: none;" +
+            "font-weight: bold;" +
+            "line-height: 1;" +
+            "cursor: pointer;" +
+            "}" +
+            ".close-result:hover { color: #e74c3c; }" +
+            "</style>" +
+
             "</head>" +
             "<body class='result-page'>" +
+
             "<main class='result-card'>" +
+
+            "<a href='" + contextPath +
+            "/index.jsp' class='close-result' aria-label='Close'>&times;</a>" +
+
             "<div class='result-icon " +
             (success ? "success-icon" : "error-icon") + "'>" +
             (success ? "&#10003;" : "!") +
             "</div>" +
+
             "<h1 class='result-title'>" + title + "</h1>" +
             "<p class='result-message'>" + message + "</p>" +
-            "<a href='" + contextPath + "/index.html' class='back-btn'>" +
-            (success ? "Add Another Student" : "Go Back") +
-            "</a>" +
+
             "</main>" +
             "</body></html>"
         );

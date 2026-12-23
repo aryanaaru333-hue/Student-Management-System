@@ -15,7 +15,6 @@ import java.io.IOException;
 @WebFilter(urlPatterns = {
     "/viewStudents",
     "/editStudent",
-    "/addStudent",
     "/deleteStudent",
     "/notices"
 })

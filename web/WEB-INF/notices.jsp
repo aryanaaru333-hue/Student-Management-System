@@ -41,7 +41,6 @@
             background: linear-gradient(120deg, #1e3a8a, #4f46e5);
             color: white;
             padding: 25px 7%;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
         }
 
         .topbar h1 {
@@ -101,12 +100,10 @@
             font-size: 14px;
             font-family: Arial, sans-serif;
             outline: none;
-            transition: 0.2s;
         }
 
         input:focus, textarea:focus {
             border-color: #4f46e5;
-            box-shadow: 0 0 0 3px rgba(79,70,229,0.12);
         }
 
         textarea {
@@ -123,12 +120,6 @@
             font-size: 14px;
             font-weight: bold;
             cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .publish-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 12px rgba(79,70,229,0.25);
         }
 
         .notice-card {
@@ -138,12 +129,6 @@
             border-radius: 9px;
             margin-top: 18px;
             background: #ffffff;
-            transition: 0.2s;
-        }
-
-        .notice-card:hover {
-            box-shadow: 0 5px 15px rgba(15,23,42,0.07);
-            transform: translateY(-2px);
         }
 
         .notice-card h3 {
@@ -157,15 +142,31 @@
             font-size: 14px;
             line-height: 1.7;
             white-space: pre-wrap;
-              overflow-wrap: anywhere;
+            overflow-wrap: anywhere;
         }
 
         .notice-date {
-            margin-top: 16px;
-            padding-top: 12px;
+            display: block;
+            margin-top: 14px;
+            padding-top: 10px;
             border-top: 1px solid #e2e8f0;
-            font-size: 12px;
+            font-size: 11px;
             color: #64748b;
+        }
+
+        .delete-btn {
+            margin-top: 14px;
+            background: #dc2626;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 9px 18px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: #b91c1c;
         }
 
         .empty-message {
@@ -183,10 +184,6 @@
             font-weight: 600;
             text-decoration: none;
             font-size: 14px;
-        }
-
-        .back-link:hover {
-            text-decoration: underline;
         }
 
         @media (max-width: 600px) {
@@ -215,84 +212,105 @@
 
 <body>
 
-    <div class="topbar">
-        <h1>Notice & Announcement System</h1>
-        <p>Student Management System | Admin Dashboard</p>
+<div class="topbar">
+    <h1>Notice & Announcement System</h1>
+    <p>Student Management System | Admin Dashboard</p>
+</div>
+
+<div class="container">
+
+    <div class="section-heading">
+        <h2>Create New Announcement</h2>
+        <p>Share important information with students.</p>
     </div>
 
-    <div class="container">
+    <div class="form-card">
 
-        <div class="section-heading">
-            <h2>Create New Announcement</h2>
-            <p>Share important information with students.</p>
-        </div>
+        <form action="<%= request.getContextPath() %>/notices"
+              method="post">
 
-        <div class="form-card">
-
-            <form action="<%= request.getContextPath() %>/notices"
-                  method="post">
-
-                <div class="form-group">
-                    <label>Notice Title</label>
-                    <input type="text"
-                           name="title"
-                           maxlength="150"
-                           placeholder="Enter notice title"
-                           required>
-                </div>
-
-                <div class="form-group">
-                    <label>Notice Description</label>
-                    <textarea name="message"
-                              placeholder="Write your announcement here..."
-                              required></textarea>
-                </div>
-
-                <button type="submit" class="publish-btn">
-                    Publish Announcement
-                </button>
-
-            </form>
-
-        </div>
-
-        <div class="published-section">
-
-            <div class="section-heading">
-                <h2>Published Announcements</h2>
-                <p>All recently published notices are displayed below.</p>
+            <div class="form-group">
+                <label>Notice Title</label>
+                <input type="text"
+                       name="title"
+                       maxlength="150"
+                       placeholder="Enter notice title"
+                       required>
             </div>
 
-            <% if (notices == null || notices.isEmpty()) { %>
+            <div class="form-group">
+                <label>Notice Description</label>
+                <textarea name="message"
+                          placeholder="Write your announcement here..."
+                          required></textarea>
+            </div>
 
-                <div class="empty-message">
-                    No announcements available yet.
+            <button type="submit" class="publish-btn">
+                Publish Announcement
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="published-section">
+
+        <div class="section-heading">
+            <h2>Published Announcements</h2>
+            <p>All recently published notices are displayed below.</p>
+        </div>
+
+        <% if (notices == null || notices.isEmpty()) { %>
+
+            <div class="empty-message">
+                No announcements available yet.
+            </div>
+
+        <% } else { %>
+
+            <% for (Map<String, String> notice : notices) { %>
+
+                <div class="notice-card">
+
+                    <h3>
+                        <%= escapeHtml(notice.get("title")) %>
+                    </h3>
+
+                    <p class="notice-message"><%= escapeHtml(notice.get("message")) %></p>
+
+                    <small class="notice-date">
+                        Published: <%= escapeHtml(notice.get("created_at")) %>
+                    </small>
+
+                    <form action="<%= request.getContextPath() %>/notices"
+                          method="post"
+                          onsubmit="return confirm('Are you sure you want to delete this notice?');">
+
+                        <input type="hidden" name="action" value="delete">
+
+                        <input type="hidden" name="id"
+                               value="<%= escapeHtml(notice.get("id")) %>">
+
+                        <button type="submit" class="delete-btn">
+                            Delete Notice
+                        </button>
+
+                    </form>
+
                 </div>
-
-            <% } else { %>
-
-                <% for (Map<String, String> notice : notices) { %>
-
-                    <div class="notice-card">
-
-                        <h3>
-                            <%= escapeHtml(notice.get("created_at")) %>
-                        </div>
-
-                    </div>
-
-                <% } %>
 
             <% } %>
 
-        </div>
-
-        <a class="back-link"
-           href="<%= request.getContextPath() %>/viewStudents">
-            ← Back to Student Records
-        </a>
+        <% } %>
 
     </div>
+
+    <a class="back-link"
+       href="<%= request.getContextPath() %>/viewStudents">
+        Back to Student Records
+    </a>
+
+</div>
 
 </body>
 </html>

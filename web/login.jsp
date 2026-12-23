@@ -97,7 +97,7 @@
         </form>
 
         <div style="text-align:center; margin-top:20px;">
-    <a href="index.html"style="text-decoration:none; color:#2563eb; font-weight:600;"> ← Back to Home </a>
+    <a href="<%= request.getContextPath() %>/index.jsp"style="text-decoration:none; color:#2563eb; font-weight:600;">← Back to Home</a>
         </div>
 
     </div>

@@ -34,13 +34,14 @@ public class NoticeServlet extends HttpServlet {
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
+
                 Map<String, String> notice = new HashMap<>();
 
                 notice.put("id", String.valueOf(rs.getInt("id")));
                 notice.put("title", rs.getString("title"));
                 notice.put("message", rs.getString("message"));
                 notice.put("created_at",
-                           String.valueOf(rs.getTimestamp("created_at")));
+                        String.valueOf(rs.getTimestamp("created_at")));
 
                 notices.add(notice);
             }
@@ -51,7 +52,9 @@ public class NoticeServlet extends HttpServlet {
                    .forward(request, response);
 
         } catch (Exception e) {
+
             getServletContext().log("Unable to load notices", e);
+
             response.sendError(
                 HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
                 "Unable to load notices"
@@ -66,6 +69,48 @@ public class NoticeServlet extends HttpServlet {
 
         request.setCharacterEncoding("UTF-8");
 
+        String action = request.getParameter("action");
+
+        // DELETE NOTICE
+        if ("delete".equals(action)) {
+
+            String id = request.getParameter("id");
+
+            if (id == null || !id.matches("\\d+")) {
+                response.sendError(
+                    HttpServletResponse.SC_BAD_REQUEST,
+                    "Invalid notice ID."
+                );
+                return;
+            }
+
+            String sql = "DELETE FROM notices WHERE id = ?";
+
+            try (Connection con = DBConnection.getConnection();
+                 PreparedStatement ps = con.prepareStatement(sql)) {
+
+                ps.setInt(1, Integer.parseInt(id));
+
+                ps.executeUpdate();
+
+                response.sendRedirect(
+                    request.getContextPath() + "/notices"
+                );
+
+            } catch (Exception e) {
+
+                getServletContext().log("Unable to delete notice", e);
+
+                response.sendError(
+                    HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
+                    "Unable to delete notice"
+                );
+            }
+
+            return;
+        }
+
+        // PUBLISH NEW NOTICE
         String title = request.getParameter("title");
         String message = request.getParameter("message");
 
@@ -95,7 +140,9 @@ public class NoticeServlet extends HttpServlet {
             );
 
         } catch (Exception e) {
+
             getServletContext().log("Unable to save notice", e);
+
             response.sendError(
                 HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
                 "Unable to save notice"

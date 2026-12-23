@@ -47,7 +47,7 @@
         </div>
 
         <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-            <a href="index.html" class="add-student-btn">+ Add Student</a>
+            <a href="index.jsp" class="add-student-btn">+ Add Student</a>
             <a href="notices" class="edit-btn">Notice & Announcement</a>
             <a href="logout" class="edit-btn">Logout</a>
 
@@ -69,7 +69,7 @@
 
             <p>Start by adding your first student.</p>
 
-            <a href="index.html" class="add-student-btn">
+            <a href="index.jsp" class="add-student-btn">
                 Add Student
             </a>
 
