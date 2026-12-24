@@ -1,157 +1,171 @@
 <%@ page import="java.util.List,java.util.Map" %>
 
-<%!
-    public String escapeHtml(String value) {
-        if (value == null) return "";
+    <%! public String escapeHtml(String value) { if (value==null) return "" ; return value.replace("&", "&amp;" )
+        .replace("<", "&lt;" ) .replace(">", "&gt;")
+        .replace("\"", "&quot;")
+        .replace("'", "&#39;");
+        }
+        %>
 
-        return value.replace("&", "&amp;")
-                    .replace("<", "&lt;")
-                    .replace(">", "&gt;")
-                    .replace("\"", "&quot;")
-                    .replace("'", "&#39;");
-    }
-%>
+        <% List<Map<String, String>> students =
+            (List<Map<String, String>>) request.getAttribute("students");
 
-<%
-    List<Map<String, String>> students =
-        (List<Map<String, String>>) request.getAttribute("students");
+                String errorMessage =
+                (String) request.getAttribute("errorMessage");
 
-    String errorMessage =
-        (String) request.getAttribute("errorMessage");
-%>
+                String contextPath = request.getContextPath();
+                %>
 
-<!DOCTYPE html>
-<html lang="en">
+                <!DOCTYPE html>
+                <html lang="en">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>View Students</title>
+                    <title>View Students</title>
 
-    <link rel="stylesheet" href="style.css">
-</head>
+                    <link rel="stylesheet" href="<%= contextPath %>/style.css">
+                </head>
 
-<body>
+                <body>
 
-<div class="students-container">
+                    <div class="students-container">
 
-    <div class="students-header">
+                        <div class="students-header">
 
-        <div>
-            <span class="eyebrow">STUDENT PORTAL</span>
+                            <div>
+                                <span class="eyebrow">STUDENT PORTAL</span>
 
-            <h1>Student Records</h1>
+                                <h1>Student Records</h1>
+                                
 
-            <p>Manage all your student information.</p>
-        </div>
+                                <p>Manage all your student information.</p>
+                            </div>
 
-        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-            <a href="index.jsp" class="add-student-btn">+ Add Student</a>
-            <a href="notices" class="edit-btn">Notice & Announcement</a>
-            <a href="logout" class="edit-btn">Logout</a>
+                            <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
 
-        </div>
+                                <a href="<%= contextPath %>/index.jsp" class="add-student-btn">+ Add Student</a>
 
-    </div>
+                                <a href="<%= contextPath %>/notices" class="edit-btn">Notice & Announcement</a>
 
-    <% if (errorMessage != null) { %>
+                                <a href="<%= contextPath %>/logout" class="edit-btn">Logout</a>
 
-        <p class="error-message">
-            <%= escapeHtml(errorMessage) %>
-        </p>
+                            </div>
 
-    <% } else if (students == null || students.isEmpty()) { %>
+                        </div>
 
-        <div class="empty-message">
+                        <% if (errorMessage !=null) { %>
 
-            <h2>No Students Found</h2>
+                            <p class="error-message">
+                                <%= escapeHtml(errorMessage) %>
+                            </p>
 
-            <p>Start by adding your first student.</p>
+                            <% } else if (students==null || students.isEmpty()) { %>
 
-            <a href="index.jsp" class="add-student-btn">
-                Add Student
-            </a>
+                                <div class="empty-message">
 
-        </div>
+                                    <h2>No Students Found</h2>
 
-    <% } else { %>
+                                    <p>Start by adding your first student.</p>
 
-        <div class="table-card">
+                                    <a href="<%= contextPath %>/index.jsp" class="add-student-btn">
+                                        Add Student
+                                    </a>
 
-            <div class="table-scroll">
-
-                <table class="student-table">
-
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Course</th>
-                            <th>City</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        <% for (Map<String, String> student : students) { %>
-
-                            <tr>
-
-                                <td>
-                                    <%= escapeHtml(student.get("id")) %>
-                                </td>
-
-                                <td>
-                                    <%= escapeHtml(student.get("name")) %>
-                                </td>
-
-                                <td>
-                                    <%= escapeHtml(student.get("email")) %>
-                                </td>
-
-                                <td>
-                                    <span class="course-badge">
-                                        <%= escapeHtml(student.get("course")) %>
-                                    </span>
-                                </td>
-
-                                <td>
-                                    <%= escapeHtml(student.get("city")) %>
-                                </td>
-
-                              <td>
-                                 <div style="display:flex; gap:10px; align-items:center;">
-                                    <a class="edit-btn"href="editStudent?id=<%= escapeHtml(student.get("id")) %>">Edit</a>
-                                    <form action="deleteStudent" method="post"style="display:inline;"onsubmit="return confirm('Are you sure you want to delete this student?');">
-                                        <input type="hidden" name="id"value="<%= escapeHtml(student.get("id")) %>">
-                                        <button type="submit" class="delete-btn">Delete</button>
-                                    </form>
                                 </div>
-                            </td>
 
-                            </tr>
+                                <% } else { %>
 
-                        <% } %>
+                                    <div class="table-card">
 
-                    </tbody>
+                                        <div class="table-scroll">
 
-                </table>
+                                            <table class="student-table">
 
-            </div>
+                                                <thead>
+                                                    <tr>
+                                                        <th>ID</th>
+                                                        <th>Name</th>
+                                                        <th>Email</th>
+                                                        <th>Course</th>
+                                                        <th>City</th>
+                                                        <th>Action</th>
+                                                    </tr>
+                                                </thead>
 
-        </div>
+                                                <tbody>
 
-        <p class="total-students">
-            Total Students:
-            <strong><%= students.size() %></strong>
-        </p>
+                                                    <% for (Map<String, String> student : students) { %>
 
-    <% } %>
+                                                        <tr>
 
-</div>
+                                                            <td>
+                                                                <%= escapeHtml(student.get("id")) %>
+                                                            </td>
 
-</body>
-</html>
+                                                            <td>
+                                                                <%= escapeHtml(student.get("name")) %>
+                                                            </td>
+
+                                                            <td>
+                                                                <%= escapeHtml(student.get("email")) %>
+                                                            </td>
+
+                                                            <td>
+                                                                <span class="course-badge">
+                                                                    <%= escapeHtml(student.get("course")) %>
+                                                                </span>
+                                                            </td>
+
+                                                            <td>
+                                                                <%= escapeHtml(student.get("city")) %>
+                                                            </td>
+
+                                                            <td>
+                                                                <div
+                                                                    style="display:flex; gap:10px; align-items:center;">
+
+                                                                   <a class="edit-btn" href="<%= contextPath %>/editStudent?id=<%= escapeHtml(student.get("id")) %>">Edit</a>
+
+                                                                    <form action="<%= contextPath %>/deleteStudent"
+                                                                        method="post" style="display:inline;"
+                                                                        onsubmit="return confirm('Are you sure you want to delete this student?');">
+
+                                                                       <input type="hidden" name="id" value="<%= escapeHtml(student.get("id")) %>">
+
+                                                                        <button type="submit" class="delete-btn">
+                                                                            Delete
+                                                                        </button>
+
+                                                                    </form>
+
+                                                                </div>
+                                                            </td>
+
+                                                        </tr>
+
+                                                        <% } %>
+
+                                                </tbody>
+
+                                            </table>
+
+                                        </div>
+
+                                    </div>
+
+                                    <p class="total-students">
+                                        Total Students:
+                                        <strong>
+                                            <%= students.size() %>
+                                        </strong>
+                                    </p>
+
+                                    <% } %>
+
+                    </div>
+
+                </body>
+
+                </html>

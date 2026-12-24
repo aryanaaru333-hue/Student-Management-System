@@ -248,7 +248,7 @@
 
             </div>
 
-            <form action="addStudent" method="post">
+            <form action="<%= request.getContextPath() %>/addStudent" method="post">
 
                 <div class="form-group">
                     <label>Student Name</label>

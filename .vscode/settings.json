@@ -1,3 +1,6 @@
 {
-    "liveServer.settings.multiRootWorkspaceName": "StudentMangementSystem"
+    "liveServer.settings.multiRootWorkspaceName": "StudentMangementSystem",
+    "java.project.resourceFilters": [
+        "lib/**"
+    ]
 }
